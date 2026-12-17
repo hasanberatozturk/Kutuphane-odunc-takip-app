@@ -1,0 +1,39 @@
+@* Tek bir kitabın bilgileri. Ödünç alma alanı bu bileşenin dışında, sayfada durur. *@
+
+<div class="row g-4">
+    @if (!string.IsNullOrWhiteSpace(Book.CoverImageUrl))
+    {
+        <div class="col-12 col-md-4">
+            <img src="@Book.CoverImageUrl" class="img-fluid rounded" alt="@Book.Title kapağı" />
+        </div>
+    }
+    <div class="col">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Yazar</dt>
+            <dd class="col-sm-8">@Book.Author</dd>
+
+            <dt class="col-sm-4">Kategori</dt>
+            <dd class="col-sm-8">@Book.CategoryName</dd>
+
+            <dt class="col-sm-4">Yayınevi</dt>
+            <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Book.Publisher) ? "Belirtilmemiş" : Book.Publisher)</dd>
+
+            <dt class="col-sm-4">Basım yılı</dt>
+            <dd class="col-sm-8">@Book.PublishYear</dd>
+
+            <dt class="col-sm-4">Toplam kopya</dt>
+            <dd class="col-sm-8">@Book.TotalCopies</dd>
+
+            <dt class="col-sm-4">Kullanılabilir kopya</dt>
+            <dd class="col-sm-8">
+                @Book.AvailableCopies
+                <AvailabilityBadge Available="Book.AvailableCopies" Total="Book.TotalCopies" />
+            </dd>
+        </dl>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public BookInfo Book { get; set; } = default!;
+}

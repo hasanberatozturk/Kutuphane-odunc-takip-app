@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using KutuphaneTakip.Components;
 using KutuphaneTakip.Components.Account;
 using KutuphaneTakip.Data;
+using KutuphaneTakip.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,6 +39,9 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
     .AddDefaultTokenProviders();
 
 builder.Services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSender>();
+
+// Katalog sorguları (kitap listesi, arama, ayrıntı).
+builder.Services.AddScoped<CatalogService>();
 
 var app = builder.Build();
 

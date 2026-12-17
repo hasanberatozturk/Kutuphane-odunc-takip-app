@@ -1,0 +1,19 @@
+@* Kopya durumu: yalnızca renkle değil, yazıyla da belirtilir. *@
+
+@if (Available > 0)
+{
+    
+    <span class="badge text-bg-success">Müsait: @Available / @Total</span>
+}
+else
+{
+    <span class="badge text-bg-secondary">Müsait kopya yok</span>
+}
+
+@code {
+    [Parameter]
+    public int Available { get; set; }
+
+    [Parameter]
+    public int Total { get; set; }
+}

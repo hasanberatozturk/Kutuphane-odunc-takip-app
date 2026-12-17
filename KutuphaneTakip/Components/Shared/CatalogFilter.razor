@@ -1,0 +1,66 @@
+@* Arama ve kategori filtresi. Aramayı kendisi yapmaz: kullanıcının seçimini OnSearch ile üst bileşene bildirir. *@
+
+<EditForm Model="model" OnValidSubmit="SubmitAsync" class="row g-2 align-items-end mb-4">
+    <DataAnnotationsValidator />
+
+    <div class="col-12 col-md-6">
+        <label for="catalog-search" class="form-label">Kitap adı veya yazar</label>
+        <InputText id="catalog-search" class="form-control" @bind-Value="model.Search" placeholder="Örneğin: Orwell" />
+        <ValidationMessage For="() => model.Search" class="text-danger" />
+    </div>
+
+    <div class="col-12 col-md-3">
+        <label for="catalog-category" class="form-label">Kategori</label>
+        <InputSelect id="catalog-category" class="form-select" @bind-Value="model.CategoryId">
+            <option value="">Tüm kategoriler</option>
+            @foreach (var category in Categories)
+            {
+                <option value="@category.Id">@category.Name</option>
+            }
+        </InputSelect>
+    </div>
+
+    <div class="col-12 col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-fill">Ara</button>
+        <button type="button" class="btn btn-outline-secondary" @onclick="ClearAsync">Temizle</button>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Category> Categories { get; set; } = [];
+
+    // Formun başlangıç değerleri (adres çubuğundaki arama).
+    [Parameter]
+    public string? Search { get; set; }
+
+    [Parameter]
+    public int? CategoryId { get; set; }
+
+    [Parameter]
+    public EventCallback<CatalogQuery> OnSearch { get; set; }
+
+    private CatalogQuery model = new();
+    private string? lastSearch;
+    private int? lastCategoryId;
+
+    protected override void OnParametersSet()
+    {
+        // Formu yalnızca dışarıdan gelen değerler değiştiğinde yenile;
+        // böylece üst bileşen başka bir nedenle yeniden çizildiğinde yazılan metin silinmez.
+        if (Search != lastSearch || CategoryId != lastCategoryId)
+        {
+            model = new CatalogQuery { Search = Search, CategoryId = CategoryId };
+            lastSearch = Search;
+            lastCategoryId = CategoryId;
+        }
+    }
+
+    private Task SubmitAsync() => OnSearch.InvokeAsync(model);
+
+    private Task ClearAsync()
+    {
+        model = new CatalogQuery();
+        return OnSearch.InvokeAsync(model);
+    }
+}
