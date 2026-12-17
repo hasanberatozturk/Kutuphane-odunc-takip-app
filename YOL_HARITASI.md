@@ -42,8 +42,8 @@ KutuphaneTakip/
     Pages/            Books, BookDetail, MyLoans, MyLoanDetail
     Pages/Staff/      StaffLoans, StaffBooks
     Shared/           BookList, BookDetails, BorrowForm, LoanStatus, BookEditForm
-  Data/               AppDbContext, Migrations, SeedData, books.json
-  Models/             Book, Category, Loan, ApplicationUser, LoanDates
+  Data/               ApplicationDbContext, ApplicationUser, Migrations, SeedData, books.json
+  Models/             Book, Category, Loan, LoanDates
   Services/           CatalogService, LoanService
   wwwroot/
 KutuphaneTakip.Tests/
@@ -54,7 +54,7 @@ README.md
 
 | Varlık | Alanlar | İlişki |
 |---|---|---|
-| `ApplicationUser` | Identity alanları, `AdSoyad`, e-posta | 1 üye → N ödünç |
+| `ApplicationUser` | Identity alanları, `FullName`, e-posta | 1 üye → N ödünç |
 | `Category` | `Id`, `Name` (benzersiz) | 1 kategori → N kitap |
 | `Book` | `Id`, `Title`, `Author`, `CategoryId`, `Publisher`, `PublishYear`, `CoverImageUrl`, `TotalCopies` | 1 kitap → N ödünç |
 | `Loan` | `Id`, `Code` (benzersiz), `BookId`, `MemberId`, `BorrowedAt`, `DueAt`, `IsExtended`, `ExtendedAt`, `ReturnedAt` | Üye ve kitaba bağlı |
@@ -148,7 +148,7 @@ Her aşama sonunda: `dotnet build` hatasız, ilgili akış elle denenmiş, git c
 - **Bitti:** Uygulama açılıyor
 
 ### Aşama 2: Veri modeli ve örnek veri
-- [ ] Modeller, `AppDbContext`, ilişkiler, indeksler
+- [ ] Modeller, `ApplicationDbContext`, ilişkiler, indeksler
 - [ ] Migration, seed (kitaplar, kategoriler, roller, hesaplar, gecikmiş kayıt)
 - **Bitti:** Boş veritabanından tek komutla kurulum yapılıyor, yeniden başlatmada veri korunuyor
 
