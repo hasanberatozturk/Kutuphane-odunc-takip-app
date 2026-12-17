@@ -1,0 +1,37 @@
+@* Kitapları kart olarak listeler. Veriyi kendisi çekmez; Books parametresiyle alır. *@
+
+@if (Books.Count == 0)
+{
+    <div class="alert alert-info" role="status">Aramanızla eşleşen kitap bulunamadı.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3">
+        @foreach (var book in Books)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    @if (!string.IsNullOrWhiteSpace(book.CoverImageUrl))
+                    {
+                        <img src="@book.CoverImageUrl" class="card-img-top" alt="@book.Title kapağı" />
+                    }
+                    <div class="card-body">
+                        <h2 class="h5 card-title">
+                            <a href="books/@book.Id" class="stretched-link text-decoration-none">@book.Title</a>
+                        </h2>
+                        <p class="card-text mb-1">@book.Author</p>
+                        <p class="card-text text-muted small">@book.CategoryName</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <AvailabilityBadge Available="book.AvailableCopies" Total="book.TotalCopies" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<BookInfo> Books { get; set; } = [];
+}

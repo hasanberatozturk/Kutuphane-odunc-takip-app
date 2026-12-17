@@ -1,0 +1,61 @@
+@page "/books"
+@rendermode InteractiveServer
+
+@inject CatalogService Catalog
+@inject NavigationManager Navigation
+
+<PageTitle>Kitaplar</PageTitle>
+
+<h1>Kitaplar</h1>
+
+@if (categories is null || books is null)
+{
+    <p><em>Yükleniyor...</em></p>
+}
+else
+{
+    <CatalogFilter Categories="categories" Search="@Search" CategoryId="CategoryId" OnSearch="ApplyFilter" />
+
+    <p class="text-muted" role="status">@books.Count kitap listeleniyor.</p>
+
+    <BookList Books="books" />
+}
+
+@code {
+    // Arama adres çubuğunda tutulur (/books?search=orwell&category=3):
+    // sayfa yenilenince veya bağlantı paylaşılınca aynı sonuç görünür.
+    [SupplyParameterFromQuery]
+    private string? Search { get; set; }
+
+    // Kategori metin olarak okunur: adres elle "?category=abc" yapılırsa sayfa hata vermez, tüm kategoriler listelenir.
+    [SupplyParameterFromQuery(Name = "category")]
+    private string? CategoryValue { get; set; }
+
+    private int? CategoryId => int.TryParse(CategoryValue, out var id) ? id : null;
+
+    private List<Category>? categories;
+    private List<BookInfo>? books;
+
+    protected override async Task OnInitializedAsync()
+    {
+        categories = await Catalog.GetCategoriesAsync();
+    }
+
+    // Adresteki arama değerleri her değiştiğinde liste yeniden yüklenir.
+    protected override async Task OnParametersSetAsync()
+    {
+        books = await Catalog.SearchBooksAsync(Search, CategoryId);
+    }
+
+    // CatalogFilter'dan gelen olay: yeni arama adrese yazılır, liste OnParametersSetAsync ile güncellenir.
+    private void ApplyFilter(CatalogQuery query)
+    {
+        var search = string.IsNullOrWhiteSpace(query.Search) ? null : query.Search.Trim();
+
+        Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(new Dictionary<string, object?>
+        {
+            ["search"] = search,
+            ["category"] = query.CategoryId,
+        }));
+    }
+}

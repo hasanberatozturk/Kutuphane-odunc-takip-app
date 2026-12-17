@@ -1,0 +1,45 @@
+@page "/books/{Id:int}"
+
+@inject CatalogService Catalog
+@inject NavigationManager Navigation
+
+@if (book is not null)
+{
+    <PageTitle>@book.Title</PageTitle>
+
+    <p><a href="books">&larr; Kitaplara dön</a></p>
+
+    <h1>@book.Title</h1>
+
+    <BookDetails Book="book" />
+
+    <section class="mt-4">
+        <AuthorizeView Roles="@AppRoles.Uye">
+            <p class="text-muted">Ödünç alma Aşama 6'da eklenecek.</p>
+        </AuthorizeView>
+        <AuthorizeView>
+            <NotAuthorized>
+                <p>Ödünç almak için <a href="@LoginUrl">giriş yapın</a>.</p>
+            </NotAuthorized>
+        </AuthorizeView>
+    </section>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private BookInfo? book;
+
+    private string LoginUrl => $"Account/Login?ReturnUrl={Uri.EscapeDataString($"/books/{Id}")}";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        book = await Catalog.GetBookAsync(Id);
+        if (book is null)
+        {
+            // Olmayan kitap: 404 durum kodu ve "Sayfa bulunamadı" sayfası.
+            Navigation.NotFound();
+        }
+    }
+}
