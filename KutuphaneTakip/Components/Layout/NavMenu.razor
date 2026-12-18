@@ -2,68 +2,61 @@
 
 @inject NavigationManager NavigationManager
 
-<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">Kütüphane Takip</a>
-    </div>
+<div class="nav-header">
+    <a class="brand" href="">
+        <span class="nav-icon icon-books" aria-hidden="true"></span>
+        Kütüphane Takip
+    </a>
 </div>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+@* Telefonda menüyü açıp kapatan düğme. JavaScript gerektirmez: işaretlenince CSS menüyü gösterir. *@
+<input type="checkbox" title="Menüyü aç veya kapat" aria-label="Menüyü aç veya kapat" class="navbar-toggler" />
 
 <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Ana Sayfa
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="books">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Kitaplar
-            </NavLink>
-        </div>
+    <nav class="nav-list" aria-label="Ana menü">
+        <NavLink class="nav-link" href="books">
+            <span class="nav-icon icon-book" aria-hidden="true"></span> Kitaplar
+        </NavLink>
 
         <AuthorizeView Roles="@AppRoles.Uye">
-            <div class="nav-item px-3">
-                <NavLink class="nav-link" href="my-loans">Ödünçlerim</NavLink>
-            </div>
+            <NavLink class="nav-link" href="my-loans">
+                <span class="nav-icon icon-bookmark" aria-hidden="true"></span> Ödünçlerim
+            </NavLink>
         </AuthorizeView>
 
         <AuthorizeView Roles="@AppRoles.Gorevli">
-            <div class="nav-item px-3">
-                <NavLink class="nav-link" href="staff/loans">Ödünç ve İadeler</NavLink>
-            </div>
-            <div class="nav-item px-3">
-                <NavLink class="nav-link" href="staff/books">Katalog Yönetimi</NavLink>
-            </div>
+            <NavLink class="nav-link" href="staff/loans">
+                <span class="nav-icon icon-swap" aria-hidden="true"></span> Ödünç ve İadeler
+            </NavLink>
+            <NavLink class="nav-link" href="staff/books">
+                <span class="nav-icon icon-edit" aria-hidden="true"></span> Katalog Yönetimi
+            </NavLink>
         </AuthorizeView>
 
-        <AuthorizeView>
-            <Authorized>
-                <div class="nav-item px-3">
+        <div class="nav-spacer"></div>
+
+        <div class="nav-footer">
+            <AuthorizeView>
+                <Authorized>
                     <NavLink class="nav-link" href="Account/Manage">
-                        <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> @context.User.Identity?.Name
+                        <span class="nav-icon icon-user" aria-hidden="true"></span>
+                        <span class="nav-user-name">@context.User.Identity?.Name</span>
                     </NavLink>
-                </div>
-                <div class="nav-item px-3">
                     <form action="Account/Logout" method="post">
                         <AntiforgeryToken />
                         <input type="hidden" name="ReturnUrl" value="@currentUrl" />
                         <button type="submit" class="nav-link">
-                            <span class="bi bi-arrow-bar-left-nav-menu" aria-hidden="true"></span> Çıkış
+                            <span class="nav-icon icon-logout" aria-hidden="true"></span> Çıkış
                         </button>
                     </form>
-                </div>
-            </Authorized>
-            <NotAuthorized>
-                <div class="nav-item px-3">
+                </Authorized>
+                <NotAuthorized>
                     <NavLink class="nav-link" href="Account/Login">
-                        <span class="bi bi-person-badge-nav-menu" aria-hidden="true"></span> Giriş
+                        <span class="nav-icon icon-login" aria-hidden="true"></span> Giriş
                     </NavLink>
-                </div>
-            </NotAuthorized>
-        </AuthorizeView>
+                </NotAuthorized>
+            </AuthorizeView>
+        </div>
     </nav>
 </div>
 
@@ -87,4 +80,3 @@
         NavigationManager.LocationChanged -= OnLocationChanged;
     }
 }
-

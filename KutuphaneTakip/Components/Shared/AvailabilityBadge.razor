@@ -2,12 +2,11 @@
 
 @if (Available > 0)
 {
-    
-    <span class="badge text-bg-success">Müsait: @Available / @Total</span>
+    <span class="tag tag-ok">Müsait: @Available / @Total</span>
 }
 else
 {
-    <span class="badge text-bg-secondary">Müsait kopya yok</span>
+    <span class="tag tag-muted">Müsait kopya yok</span>
 }
 
 @code {

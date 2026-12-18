@@ -10,22 +10,19 @@ else
         @foreach (var book in Books)
         {
             <div class="col">
-                <div class="card h-100">
-                    @if (!string.IsNullOrWhiteSpace(book.CoverImageUrl))
-                    {
-                        <img src="@book.CoverImageUrl" class="card-img-top" alt="@book.Title kapağı" />
-                    }
+                <article class="card book-card h-100">
+                    <BookCover Title="@book.Title" Author="@book.Author" ImageUrl="@book.CoverImageUrl" />
                     <div class="card-body">
-                        <h2 class="h5 card-title">
-                            <a href="books/@book.Id" class="stretched-link text-decoration-none">@book.Title</a>
+                        <h2 class="book-card-title">
+                            <a href="books/@book.Id" class="stretched-link">@book.Title</a>
                         </h2>
-                        <p class="card-text mb-1">@book.Author</p>
-                        <p class="card-text text-muted small">@book.CategoryName</p>
+                        <p class="book-card-meta">@book.Author</p>
+                        <p class="book-card-meta small">@book.CategoryName · @book.PublishYear</p>
                     </div>
-                    <div class="card-footer bg-transparent">
+                    <div class="card-footer">
                         <AvailabilityBadge Available="book.AvailableCopies" Total="book.TotalCopies" />
                     </div>
-                </div>
+                </article>
             </div>
         }
     </div>
