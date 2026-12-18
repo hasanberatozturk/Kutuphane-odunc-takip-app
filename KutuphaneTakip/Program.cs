@@ -43,6 +43,10 @@ builder.Services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSe
 // Katalog sorguları (kitap listesi, arama, ayrıntı).
 builder.Services.AddScoped<CatalogService>();
 
+// Ödünç alma, uzatma ve iade kuralları. TimeProvider: testlerde saati ileri alabilmek için.
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<LoanService>();
+
 var app = builder.Build();
 
 // Veritabanını kur (migration) ve örnek verileri yükle.
