@@ -1,0 +1,42 @@
+/* Masaüstünde kapak solda, bilgiler sağda; telefonda alt alta. */
+.book-details {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.book-details ::deep .book-cover.large {
+    max-width: 12rem;
+}
+
+.book-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.6rem 1.5rem;
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.book-facts dt {
+    color: var(--ink-muted);
+    font-weight: 400;
+}
+
+.book-facts dd {
+    margin: 0;
+}
+
+@media (min-width: 640px) {
+    .book-details {
+        grid-template-columns: minmax(0, 15rem) 1fr;
+        gap: 2rem;
+    }
+
+    .book-details ::deep .book-cover.large {
+        max-width: 15rem;
+    }
+}

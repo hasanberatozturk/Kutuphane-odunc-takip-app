@@ -10,18 +10,24 @@
     <p><a href="books">&larr; Kitaplara dön</a></p>
 
     <h1>@book.Title</h1>
+    <p class="page-lead">@book.Author</p>
 
     <BookDetails Book="book" />
 
-    <section class="mt-4">
-        <AuthorizeView Roles="@AppRoles.Uye">
-            <p class="text-muted">Ödünç alma Aşama 6'da eklenecek.</p>
-        </AuthorizeView>
-        <AuthorizeView>
-            <NotAuthorized>
-                <p>Ödünç almak için <a href="@LoginUrl">giriş yapın</a>.</p>
-            </NotAuthorized>
-        </AuthorizeView>
+    <section class="card mt-4" aria-label="Ödünç alma">
+        <div class="card-body">
+            <AuthorizeView Roles="@AppRoles.Uye">
+                <p class="mb-0 text-body-secondary">Ödünç alma Aşama 6'da eklenecek.</p>
+            </AuthorizeView>
+            <AuthorizeView Roles="@AppRoles.Gorevli">
+                <p class="mb-0 text-body-secondary">Ödünç alma yalnızca üye hesaplarına açıktır.</p>
+            </AuthorizeView>
+            <AuthorizeView>
+                <NotAuthorized>
+                    <p class="mb-0">Ödünç almak için <a href="@LoginUrl">giriş yapın</a>.</p>
+                </NotAuthorized>
+            </AuthorizeView>
+        </div>
     </section>
 }
 

@@ -1,0 +1,63 @@
+@* Kitap kapağı. Kapak görseli varsa onu gösterir; yoksa başlıktan bir renk seçip düz bir kapak çizer. *@
+
+@if (!string.IsNullOrWhiteSpace(ImageUrl))
+{
+    <img src="@ImageUrl" class="book-cover @(Large ? "large" : null)" alt="@Title kapağı" />
+}
+else
+{
+    @* Başlık ve yazar kartta zaten yazılı; ekran okuyucu ikinci kez okumasın diye aria-hidden. *@
+    <div class="book-cover @(Large ? "large" : null)" style="--cover: @colors.Cover; --spine: @colors.Spine;"
+         aria-hidden="true">
+        <span class="book-cover-title">@Title</span>
+        <span class="book-cover-author">@Author</span>
+    </div>
+}
+
+@code {
+    // Kapak renkleri (kapak, sırt). Hepsi koyu: üzerindeki açık renkli yazı okunur kalır.
+    private static readonly (string Cover, string Spine)[] Palette =
+    [
+        ("#7A3B2E", "#5E2C22"), // kiremit
+        ("#2E4A6B", "#223851"), // lacivert
+        ("#7D5F27", "#5F481D"), // hardal
+        ("#1F4D3A", "#153628"), // yeşil
+        ("#5B3F6B", "#45304F"), // mor
+        ("#6B4A2E", "#523822"), // kahve
+    ];
+
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = "";
+
+    [Parameter]
+    public string? Author { get; set; }
+
+    [Parameter]
+    public string? ImageUrl { get; set; }
+
+    // Ayrıntı sayfasındaki büyük, dikey kapak.
+    [Parameter]
+    public bool Large { get; set; }
+
+    private (string Cover, string Spine) colors;
+
+    protected override void OnParametersSet()
+    {
+        colors = Palette[StableHash(Title) % Palette.Length];
+    }
+
+    // string.GetHashCode() kullanılmaz: .NET onu her çalıştırmada farklı üretir, kapak rengi değişirdi.
+    // Bu basit hesap aynı başlık için her zaman aynı sayıyı verir.
+    private static int StableHash(string text)
+    {
+        unchecked
+        {
+            var hash = 17;
+            foreach (var ch in text)
+            {
+                hash = hash * 31 + ch;
+            }
+            return hash & int.MaxValue;
+        }
+    }
+}

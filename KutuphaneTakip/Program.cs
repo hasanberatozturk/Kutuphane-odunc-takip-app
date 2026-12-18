@@ -69,6 +69,8 @@ app.UseHttpsRedirection();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
+// Açılış sayfası katalogdur: "/" adresi "/books"a yönlendirilir.
+app.MapGet("/", () => Results.LocalRedirect("~/books"));
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 

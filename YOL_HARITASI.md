@@ -166,6 +166,13 @@ Her aşama sonunda: `dotnet build` hatasız, ilgili akış elle denenmiş, git c
 - [ ] xUnit testleri: 14 gün, tek uzatma, gecikmiş red, son kopya (eşzamanlı), tekrar iade, başka üyenin kaydı
 - **Bitti:** Tüm testler geçiyor
 
+### Tema temeli
+- [x] 7. bölümdeki tema: renk değişkenleri, açık renkli yan menü, başlıktan üretilen kapak
+- [x] Açılış sayfası katalog (`/` adresi `/books`a yönlenir)
+- [x] Giriş, erişim reddedildi ve bulunamadı sayfaları temada
+- **Bitti:** Katalog, giriş ve hata sayfaları 375 px ve 1440 px genişlikte okunabilir
+- Bundan sonra her aşamanın ekranları bu temayla yapılır.
+
 ### Aşama 6: Üye ekranları
 - [ ] `BorrowForm`, `/my-loans`, `/my-loans/{code}`, `LoanStatus`
 - **Bitti:** Her işlemde anlaşılır başarı veya hata mesajı görünüyor
@@ -174,8 +181,9 @@ Her aşama sonunda: `dotnet build` hatasız, ilgili akış elle denenmiş, git c
 - [ ] `/staff/loans`, `/staff/books`, `BookEditForm`
 - **Bitti:** Kopya sayısı alt sınırın altına düşürülemiyor
 
-### Aşama 8: Arayüz tasarımı
-- [ ] 7. bölümdeki tema, mobil ve masaüstü kontrolü
+### Aşama 8: Arayüz son kontrolü
+- [ ] Tüm ekranlarda 375 px ve 1440 px kontrolü, renk karşıtlığı, klavyeyle gezinme
+- [ ] Görevli tablolarının mobilde kart görünümüne dönmesi
 - **Bitti:** 375 px ve 1440 px genişlikte okunabilir
 
 ### Aşama 9: Kabul senaryoları ve teslim

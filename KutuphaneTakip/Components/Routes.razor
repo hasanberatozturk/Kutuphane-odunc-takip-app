@@ -6,8 +6,7 @@
                 @if (context.User.Identity?.IsAuthenticated == true)
                 {
                     @* Oturum açık ama rol yetmiyor: giriş sayfasına göndermek yerine açıkça reddet. *@
-                    <h1>Erişim reddedildi</h1>
-                    <p>Bu sayfayı görüntüleme yetkiniz yok.</p>
+                    <AccessDeniedNotice />
                 }
                 else
                 {
