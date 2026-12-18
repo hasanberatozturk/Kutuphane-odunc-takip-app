@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using System.Security.Permissions;
 
 namespace KutuphaneTakip.Services;
 
